@@ -199,6 +199,14 @@ services:
       - toposoid-sentence-parser-english-web
       - toposoid-common-nlp-english-web  
 
+  toposoid-language-detector-web:
+    image: toposoid/toposoid-language-detector-web:0.7-SNAPSHOT
+    ports:
+      - 9017:9017
+    environment:      
+      - TOPOSOID_IN_MEMORY_DB_WEB_HOST=data-accessor-redis-web 
+      - TOPOSOID_IN_MEMORY_DB_WEB_PORT=9015 
+      
   elasticmq:
     image: toposoid/toposoid-elasticmq:0.7-SNAPSHOT
     ports:
