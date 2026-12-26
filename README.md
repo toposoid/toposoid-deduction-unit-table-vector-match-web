@@ -31,7 +31,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
   "premiseLogicRelation": [],
   "claimList": [
     {
-      "sentence": "証拠データあります。",
+      "sentence": "証拠データが一つあります。",
       "lang": "ja_JP",
       "extentInfoJson": "{}",
       "isNegativeSentence": false,
@@ -42,16 +42,16 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
           "tableReference": {
             "reference": {
               "url": "'$URL'",
-              "surface": "データが",
-              "surfaceIndex": "0",
+              "surface": "証拠データが",
+              "surfaceIndex": 0,
               "isWholeSentence": false,
-              "originalUrlOrReference": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000001086170&fileKind=0",
+              "originalUrlOrReference": "url=https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040292480&fileKind=1",
               "metaInformations": []
             },
-            "skipHeaderRows": 5,
+            "skipHeaderRows": 0,
             "skipRowList": [],
-            "multiHeaderRows": 4,
-            "sheetNameForExcel": "se0101"
+            "multiHeaderRows": 1,
+            "sheetNameForExcel": ""
           }
         }
       ],
@@ -190,7 +190,7 @@ TARGET_JSON=$(cat <<EOF
             "properNouns": {},
             "knowledgeFeatureReferences": [
               {
-                "source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000001086170&fileKind=0",
+                "source": "",
                 "url": "$URL",
                 "featureInputType": 0,
                 "propositionId": "b2e53cc0-5d48-4721-aece-66a608e0a5bf",
@@ -278,58 +278,58 @@ EOF
 )
 EOT
 
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-unit-table-vector-match-web/ {print $1}') bash -c "cd /app/toposoid-deduction-unit-table-vector-match-web && ./get_test_token.sh") && TABLE_JSON=$(curl -X POST http://localhost:9024/upload   -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser","username":"guest","roleId":0,"csrfToken":"'$TOKEN'"}' -F "featureType=1"   -F "url=https://www.e-stat.go.jp/stat-search/file-download?statInfId=000001086170&fileKind=0") && URL=$(echo "$TABLE_JSON" | grep -o '"url": *"[^"]*"' | sed 's/"url": *"\([^"]*\)"/\1/') && FEATURE_ID=$(basename "$URL" .jpg) && DEDUCTION_OUTPUT=$(COVERED_EDGES="[]" && source template.sh && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d "$TARGET_JSON" http://localhost:9101/execute) &&  COVERED_EDGES=$(echo $DEDUCTION_OUTPUT | jq '.. | .coveredPropositionEdges? // empty') && source template.sh && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' --data-binary @- <<< "$TARGET_JSON" http://localhost:9107/execute
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-unit-table-vector-match-web/ {print $1}') bash -c "cd /app/toposoid-deduction-unit-table-vector-match-web && ./get_test_token.sh") && TABLE_JSON=$(curl -X POST http://localhost:9024/upload   -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser","username":"guest","roleId":0,"csrfToken":"'$TOKEN'"}' -F "featureType=2"   -F "url=https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040292480&fileKind=1") && URL=$(echo "$TABLE_JSON" | grep -o '"url": *"[^"]*"' | sed 's/"url": *"\([^"]*\)"/\1/') && FEATURE_ID=$(basename "$URL" .tsv) && DEDUCTION_OUTPUT=$(COVERED_EDGES="[]" && source template.sh && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d "$TARGET_JSON" http://localhost:9101/execute) &&  COVERED_EDGES=$(echo $DEDUCTION_OUTPUT | jq '.. | .coveredPropositionEdges? // empty') && source template.sh && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' --data-binary @- <<< "$TARGET_JSON" http://localhost:9107/execute
 ```
 
 ## Output
 ```json
 [
   {
-    "propositionId": "00844155-4f2c-40ae-8935-3c45ea2ad260",
-    "sentenceId": "4adf4814-455e-426c-a51a-92421559bc73",
+    "propositionId": "b2e53cc0-5d48-4721-aece-66a608e0a5bf",
+    "sentenceId": "54adb88f-1eb6-4124-98ea-250d1fdf86ea",
     "coveredPropositionEdges": [
       {
         "sourceNode": {
-          "terminalSurface": "ペットが",
-          "terminalId": "4adf4814-455e-426c-a51a-92421559bc73-0",
+          "terminalSurface": "証拠サンプルが",
+          "terminalId": "54adb88f-1eb6-4124-98ea-250d1fdf86ea-0",
           "isConfirmed": true,
           "terminalUrl": "",
           "matchedKnowledgeNodes": [
             {
-              "propositionId": "01a2a813-d205-702d-a1bc-7e5129789c74",
+              "propositionId": "01a2b201-d741-7bed-8fc8-3f8d6555b261",
               "isNegativeMeaning": false,
               "featureInfo": {
-                "featureId": "01a2a813-d208-700c-a03e-4a0a5faf4ece",
-                "featureType": 1,
-                "similarity": 0.9506547
+                "featureId": "01a2b201-d741-7e51-99ad-4eb8844254e6",
+                "featureType": 2,
+                "similarity": 0.9863302
               },
               "nodeType": 1,
-              "deductionUnit": "ClauseImageMatch",
-              "nodeId": "01a2a813-d208-700c-a03e-4a0a5faf4ece",
-              "sentenceId": "01a2a813-d206-7186-ab3e-4a5f94448021",
+              "deductionUnit": "ClauseTableMatch",
+              "nodeId": "01a2b201-d741-7e51-99ad-4eb8844254e6",
+              "sentenceId": "01a2b201-d741-7d24-bb95-a1ed3035c5e5",
               "isDenialWord": false,
               "caseNameOnEdge": "ガ格"
             }
           ]
         },
         "destinationNode": {
-          "terminalSurface": "います。",
-          "terminalId": "4adf4814-455e-426c-a51a-92421559bc73-2",
+          "terminalSurface": "あります。",
+          "terminalId": "54adb88f-1eb6-4124-98ea-250d1fdf86ea-2",
           "isConfirmed": true,
           "terminalUrl": "",
           "matchedKnowledgeNodes": [
             {
-              "propositionId": "01a2a813-d205-702d-a1bc-7e5129789c74",
+              "propositionId": "01a2b201-d741-7bed-8fc8-3f8d6555b261",
               "isNegativeMeaning": false,
               "featureInfo": {
                 "featureId": "",
-                "featureType": -1,
+                "featureType": 4,
                 "similarity": -1
               },
               "nodeType": 1,
-              "deductionUnit": "ClauseImageMatch",
-              "nodeId": "01a2a813-d206-7186-ab3e-4a5f94448021-2",
-              "sentenceId": "01a2a813-d206-7186-ab3e-4a5f94448021",
+              "deductionUnit": "ClauseTableMatch",
+              "nodeId": "01a2b201-d741-7d24-bb95-a1ed3035c5e5-2",
+              "sentenceId": "01a2b201-d741-7d24-bb95-a1ed3035c5e5",
               "isDenialWord": false,
               "caseNameOnEdge": "ガ格"
             }
